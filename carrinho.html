@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>ByteBox - Carrinho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/xicon" href="https://t3.ftcdn.net/jpg/03/55/77/92/360_F_355779218_kDL5VsGSiKwb63EHzAECtjrQbEKXt8CT.jpg">       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="carrinho.css">
+</head>
+<body>
+
+<!-- MODAL SUCESSO -->
+<div class="modal-overlay" id="modalSucesso">
+    <div class="modal">
+        <div class="emoji">🎉</div>
+        <h3>Compra finalizada<br>com sucesso!</h3>
+        <p>Obrigado pela sua compra na <strong>ByteBox</strong>!<br>Em breve você receberá a confirmação por e-mail.</p>
+        <a href="index.html" class="btn-voltar">Voltar à loja</a>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav id="menu">
+    <button class="fechar" onclick="toggleMenu()">✕</button>
+    <a href="index.html">🏠 Home</a>
+    <a href="favoritos.html">♥ Meus Favoritos</a>
+    <a href="sobre-nos.html">❓ Sobre nós</a>
+    <a href="politica.html">🛡️ Política de Privacidade</a>
+    <a href="termo.html">📜 Termos de Uso</a>
+    <a href="contato.html">📞 Fale conosco</a>
+</nav>
+
+<div class="barra-anuncio">
+    🚚 Frete grátis acima de R$ 299 &nbsp;|&nbsp;
+    💳 Até 12x sem juros &nbsp;|&nbsp; 🔒 Compra 100% segura
+</div>
+
+<header>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <h1>ByteBox</h1>
+    <div class="cart-btn" onclick="window.location.href='carrinho.html'" style="cursor:pointer;">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="carrinho-hero">
+    <div class="carrinho-hero-content">
+        <span class="banner-tag">🛒 Meu Carrinho</span>
+        <h2>Seu <span>carrinho</span></h2>
+        <p id="subtitulo-hero">Revise os itens antes de finalizar</p>
+    </div>
+</section>
+
+<!-- CONTEÚDO -->
+<div class="carrinho-section">
+
+    <!-- LISTA -->
+    <div class="carrinho-lista">
+        <div class="lista-header">
+    <h3>🛍️ Itens no carrinho</h3>
+    <div class="lista-acoes">
+        <label class="selecionar-todos">
+            <input type="checkbox" id="checkTodos" onchange="toggleTodos(this.checked)">
+            Selecionar todos
+        </label>
+        <button class="btn-limpar" onclick="limparCarrinho()">🗑️ Limpar</button>
+    </div>
+</div>
+        <div class="carrinho-vazio" id="carrinhoVazio">
+            <div class="emoji">🛒</div>
+            <p>Seu carrinho está vazio.<br>Adicione produtos para continuar.</p>
+            <a href="index.html" class="btn-voltar">← Voltar à loja</a>
+        </div>
+
+        <div id="listaItens"></div>
+    </div>
+
+    <!-- RESUMO -->
+    <div class="carrinho-resumo">
+        <h3>📋 Resumo do pedido</h3>
+
+        <div class="resumo-linha">
+            <span>Itens selecionados</span>
+            <span id="resumoQtd">0</span>
+        </div>
+        <div class="resumo-linha">
+            <span>Subtotal</span>
+            <span id="resumoSubtotal">R$ 0,00</span>
+        </div>
+        <div class="resumo-linha">
+            <span>Frete</span>
+            <span id="resumoFrete" style="color:#22c55e;">Grátis</span>
+        </div>
+        <div class="resumo-linha total">
+            <span>Total</span>
+            <span id="resumoTotal">R$ 0,00</span>
+        </div>
+
+        <p class="resumo-info">🔒 Pagamento 100% seguro<br>Parcelamos em até 12x sem juros</p>
+
+        <button class="btn-finalizar" id="btnFinalizar" onclick="finalizarCompra()" disabled>
+            Finalizar compra
+        </button>
+        <a href="index.html" class="btn-continuar">← Continuar comprando</a>
+    </div>
+
+</div>
+
+<!-- ===================== RODAPÉ COMPLETO ===================== -->
+<footer class="site-footer">
+
+    <!-- Grid do rodapé -->
+    <div class="footer-grid">
+
+        <!-- Coluna 1: Sobre a loja -->
+        <div class="footer-col">
+            <h3 class="footer-logo">ByteBox</h3>
+            <p class="footer-desc">Tecnologia de alta performance para o seu setup. Hardware selecionado, preço justo e atendimento especializado.</p>
+            <!-- Redes Sociais -->
+            <div class="social-links">
+                <a href="#" aria-label="Instagram" title="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="#" aria-label="Twitter/X" title="Twitter/X">
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="#" aria-label="Facebook" title="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="#" aria-label="YouTube" title="YouTube">
+                    <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://wa.me/5511999999999" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Coluna 2: Links úteis -->
+        <div class="footer-col">
+            <h4>Links Úteis</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre-nos.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Fale Conosco</a></li>
+            </ul>
+        </div>
+
+        <!-- Coluna 3: Legal -->
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="politica.html">Política de Privacidade</a></li>
+                <li><a href="termo.html">Termo de Uso</a></li>
+            </ul>
+        </div>
+
+        <!-- Coluna 4: Atendimento -->
+        <div class="footer-col">
+            <h4>Atendimento</h4>
+            <p><i class="bi bi-geo-alt-fill"></i> Av. Odila Azalim, 575 - Vila Nova Jundiainopolis, Jundiaí</p>
+            <p><i class="bi bi-clock-fill"></i> Seg–Sex: 09h–18h</p>
+            <p><i class="bi bi-clock-fill"></i> Sáb: 09h–13h</p>
+            <p><i class="bi bi-envelope-fill"></i> contato@bytebox.com.br</p>
+            <p><i class="bi bi-telephone-fill"></i> (11) 99999-9999</p>
+
+            <!-- Formas de pagamento -->
+            <h4 style="margin-top:20px;">Pagamento</h4>
+            <div class="payment-icons">
+                <span title="Pix"><i class="bi bi-qr-code"></i> Pix</span>
+                <span title="Boleto"><i class="bi bi-upc-scan"></i> Boleto</span>
+                <span title="Cartão"><i class="bi bi-credit-card-fill"></i> Cartão</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Linha de copyright -->
+    <div class="footer-bottom">
+        <p>© 2026 <strong>ByteBox</strong> — Todos os direitos reservados.</p>
+        <p>CNPJ: 00.000.000/0001-00 | Desenvolvido com ❤️ para gamers</p>
+    </div>
+
+</footer>
+
+
+<script>
+    // Reaproveita as funções do global.js se ele estiver carregado, 
+    // ou define as básicas se necessário para evitar erros.
+    
+    function toggleMenu() {
+        document.getElementById("menu").classList.toggle("active");
+        document.getElementById("overlay").classList.toggle("active");
+    }
+
+    function getCarrinho() {
+        return JSON.parse(localStorage.getItem('bytebox_carrinho') || '[]');
+    }
+
+    function salvarCarrinho(carrinho) {
+        localStorage.setItem('bytebox_carrinho', JSON.stringify(carrinho));
+        renderCarrinho();
+    }
+
+    function parsePrecoBRL(str) {
+        if (!str) return 0;
+        // Limpa a string para pegar apenas os números e a vírgula decimal
+        return parseFloat(str.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+    }
+
+    function formatPrecoBRL(val) {
+        return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderCarrinho() {
+        const carrinho = getCarrinho();
+        const lista = document.getElementById('listaItens');
+        const vazio = document.getElementById('carrinhoVazio');
+        const btnFinalizar = document.getElementById('btnFinalizar');
+        const cartCount = document.getElementById('cartCount');
+        const checkTodos = document.getElementById('checkTodos');
+
+        // Atualiza contador do header
+        const totalItens = carrinho.reduce((a, i) => a + i.qty, 0);
+        if (cartCount) cartCount.textContent = totalItens;
+
+        if (carrinho.length === 0) {
+            vazio.style.display = 'block';
+            lista.innerHTML = '';
+            if(checkTodos) checkTodos.checked = false;
+            atualizarResumo([]);
+            btnFinalizar.disabled = true;
+            return;
+        }
+
+        vazio.style.display = 'none';
+
+        lista.innerHTML = carrinho.map((item, idx) => `
+            <div class="item-carrinho ${item.selecionado ? 'selecionado' : ''}">
+                <input type="checkbox" 
+                    class="item-check" 
+                    ${item.selecionado ? 'checked' : ''} 
+                    onchange="toggleSelecionado(${idx}, this.checked)">
+                <img class="item-img" src="${item.img}" alt="${item.nome}">
+                <div class="item-info">
+                    <h4>${item.nome}</h4>
+                    <div class="item-preco">${item.preco}</div>
+                </div>
+                <div class="item-qty">
+                    <button class="qty-btn" onclick="alterarQty(${idx}, -1)">−</button>
+                    <span class="qty-num">${item.qty}</span>
+                    <button class="qty-btn" onclick="alterarQty(${idx}, 1)">+</button>
+                </div>
+                <button class="btn-remover" onclick="removerItem(${idx})">✕</button>
+            </div>
+        `).join('');
+
+        if (checkTodos) {
+            checkTodos.checked = carrinho.every(i => i.selecionado);
+        }
+
+        const selecionados = carrinho.filter(i => i.selecionado);
+        atualizarResumo(selecionados);
+        btnFinalizar.disabled = selecionados.length === 0;
+    }
+
+    function atualizarResumo(selecionados) {
+        const qtd = selecionados.reduce((a, i) => a + i.qty, 0);
+        const subtotal = selecionados.reduce((a, i) => a + (parsePrecoBRL(i.preco) * i.qty), 0);
+        const frete = (subtotal > 0 && subtotal < 299) ? 29.90 : 0;
+        const total = subtotal + frete;
+
+        document.getElementById('resumoQtd').textContent = qtd;
+        document.getElementById('resumoSubtotal').textContent = formatPrecoBRL(subtotal);
+        document.getElementById('resumoFrete').textContent = frete === 0 ? 'Grátis' : formatPrecoBRL(frete);
+        document.getElementById('resumoTotal').textContent = formatPrecoBRL(total);
+    }
+
+    function toggleSelecionado(idx, checked) {
+        const carrinho = getCarrinho();
+        carrinho[idx].selecionado = checked;
+        salvarCarrinho(carrinho);
+    }
+
+    function toggleTodos(checked) {
+        const carrinho = getCarrinho();
+        carrinho.forEach(i => i.selecionado = checked);
+        salvarCarrinho(carrinho);
+    }
+
+    function alterarQty(idx, delta) {
+        let carrinho = getCarrinho();
+        carrinho[idx].qty += delta;
+        if (carrinho[idx].qty <= 0) return removerItem(idx);
+        salvarCarrinho(carrinho);
+    }
+
+    function removerItem(idx) {
+        let carrinho = getCarrinho();
+        carrinho.splice(idx, 1);
+        salvarCarrinho(carrinho);
+    }
+
+    function limparCarrinho() {
+        if (confirm('Limpar todo o carrinho?')) {
+            localStorage.removeItem('bytebox_carrinho');
+            renderCarrinho();
+        }
+    }
+
+    function finalizarCompra() {
+        const carrinho = getCarrinho();
+        const restantes = carrinho.filter(i => !i.selecionado);
+        localStorage.setItem('bytebox_carrinho', JSON.stringify(restantes));
+        document.getElementById('modalSucesso').classList.add('ativo');
+    }
+
+    // Inicializa ao carregar a página
+    document.addEventListener('DOMContentLoaded', renderCarrinho);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:        #080f1a;
+            --bg2:       #0f1d2e;
+            --card:      #111e30;
+            --border:    rgba(0,200,255,0.15);
+            --sky:       #00c8ff;
+            --sky-dim:   rgba(0,200,255,0.12);
+            --sky-glow:  rgba(0,200,255,0.35);
+            --text:      #e2eaf4;
+            --muted:     #64789a;
+            --error:     #ff4d6d;
+            --success:   #00e5a0;
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+        }
+
+        /* ── Background grid ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Glow orb ── */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,200,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Layout ── */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Logo ── */
+        .logo {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--sky);
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            text-shadow: 0 0 24px var(--sky-glow);
+            animation: fadeDown 0.5s ease both;
+        }
+        .logo-sub {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 32px;
+            animation: fadeDown 0.5s 0.1s ease both;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 0 60px rgba(0,200,255,0.06), 0 24px 48px rgba(0,0,0,0.5);
+            animation: fadeUp 0.5s 0.15s ease both;
+        }
+
+        /* ── Tabs ── */
+        .tabs {
+            display: flex;
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .tab-btn.active {
+            background: var(--sky);
+            color: #080f1a;
+            box-shadow: 0 0 20px var(--sky-glow);
+        }
+
+        /* ── Forms ── */
+        .form-panel { display: none; }
+        .form-panel.active { display: block; }
+
+        .form-title {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .form-desc {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        .input-wrap {
+            position: relative;
+        }
+        .input-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+        .input-wrap input {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px 12px 40px;
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-wrap input:focus {
+            border-color: var(--sky);
+            box-shadow: 0 0 0 3px var(--sky-dim);
+        }
+        .input-wrap input:focus + i,
+        .input-wrap input:focus ~ i {
+            color: var(--sky);
+        }
+        /* icon after input trick */
+        .input-wrap .icon-after {
+            position: absolute;
+            right: 14px;
+            left: auto;
+            cursor: pointer;
+        }
+        .input-wrap input:focus ~ .icon-after { color: var(--sky); }
+
+        /* password toggle */
+        .toggle-pw {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+        }
+        .toggle-pw:hover { color: var(--sky); }
+
+        /* strength bar */
+        .strength-bar {
+            height: 4px;
+            border-radius: 4px;
+            background: var(--bg);
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        .strength-fill {
+            height: 100%;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+        .strength-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ── Feedback ── */
+        .feedback {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            align-items: center;
+            gap: 8px;
+        }
+        .feedback.show { display: flex; }
+        .feedback.error   { background: rgba(255,77,109,0.12); color: var(--error); border: 1px solid rgba(255,77,109,0.25); }
+        .feedback.success { background: rgba(0,229,160,0.12); color: var(--success); border: 1px solid rgba(0,229,160,0.25); }
+
+        /* ── Submit button ── */
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: var(--sky);
+            color: #080f1a;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+            box-shadow: 0 0 24px var(--sky-glow);
+            margin-top: 4px;
+        }
+        .btn-primary:hover   { transform: translateY(-2px); box-shadow: 0 0 40px var(--sky-glow); }
+        .btn-primary:active  { transform: translateY(0); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* ── Divider ── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── Switch link ── */
+        .switch-link {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        .switch-link button {
+            background: none;
+            border: none;
+            color: var(--sky);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .switch-link button:hover { opacity: 0.8; }
+
+        /* ── Footer ── */
+        .page-footer {
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            text-align: center;
+            animation: fadeUp 0.5s 0.3s ease both;
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spin { display: inline-block; animation: spin 0.7s linear infinite; }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            .card { padding: 28px 20px; }
+        }

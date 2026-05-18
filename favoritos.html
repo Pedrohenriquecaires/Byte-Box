@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritos — ByteBox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/xicon" href="https://t3.ftcdn.net/jpg/03/55/77/92/360_F_355779218_kDL5VsGSiKwb63EHzAECtjrQbEKXt8CT.jpg">    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="favoritos.css">
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav id="menu">
+    <button class="fechar" onclick="toggleMenu()">✕</button>
+    <a href="index.html">🏠 Home</a>
+    <a href="favoritos.html">♥ Meus Favoritos</a>
+    <a href="sobre-nos.html">❓ Sobre nós</a>
+    <a href="politica.html">🛡️ Política de Privacidade</a>
+    <a href="termo.html">📜 Termos de Uso</a>
+    <a href="contato.html">📞 Fale conosco</a>
+</nav>
+
+<div class="barra-anuncio">
+    🚚 Frete grátis acima de R$ 299 &nbsp;|&nbsp;
+    💳 Até 12x sem juros &nbsp;|&nbsp; 🔒 Compra 100% segura
+</div>
+
+<header>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <h1 onclick="window.location.href='index.html'" style="cursor:pointer">ByteBox</h1>
+
+    <div class="search-wrap" style="visibility:hidden;pointer-events:none">
+        <input type="text" placeholder="">
+        <button>→</button>
+    </div>
+
+    <a href="favoritos.html" class="cart-btn fav-btn" title="Meus Favoritos">
+        <span class="cart-icon">♥</span>
+        <span class="cart-count" id="favCount">0</span>
+    </a>
+
+    <a href="carrinho.html" class="cart-btn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </a>
+
+    <div id="auth-area" class="auth-wrapper"></div>
+</header>
+
+<!-- Conteúdo da página -->
+<div class="fav-page-header">
+    <h2><span class="heart-icon">♥</span> Meus Favoritos <span class="fav-count-badge" id="headerCount">0</span></h2>
+</div>
+
+<div class="fav-toolbar">
+    <span class="info-text" id="infoText">Carregando...</span>
+    <button class="btn-limpar" onclick="limparTodos()" id="btnLimpar" style="display:none">🗑️ Limpar tudo</button>
+</div>
+
+<div class="fav-grid" id="favGrid"></div>
+
+<div id="toast"></div>
+
+<footer class="site-footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-col">
+            <h3 class="footer-logo">ByteBox</h3>
+            <p class="footer-desc">Tecnologia de alta performance para o seu setup. Hardware selecionado, preço justo e atendimento especializado.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram" title="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="#" aria-label="Twitter/X" title="Twitter/X">
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="#" aria-label="Facebook" title="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="#" aria-label="YouTube" title="YouTube">
+                    <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://wa.me/5511999999999" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Links Úteis</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre-nos.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Fale Conosco</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="politica.html">Política de Privacidade</a></li>
+                <li><a href="termo.html">Termo de Uso</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Atendimento</h4>
+            <p><i class="bi bi-geo-alt-fill"></i> Av. Odila Azalim, 575 - Vila Nova Jundiainopolis, Jundiaí</p>
+            <p><i class="bi bi-clock-fill"></i> Seg–Sex: 09h–18h</p>
+            <p><i class="bi bi-clock-fill"></i> Sáb: 09h–13h</p>
+            <p><i class="bi bi-envelope-fill"></i> contato@bytebox.com.br</p>
+            <p><i class="bi bi-telephone-fill"></i> (11) 99999-9999</p>
+
+            <h4 style="margin-top:20px;">Pagamento</h4>
+            <div class="payment-icons">
+                <span title="Pix"><i class="bi bi-qr-code"></i> Pix</span>
+                <span title="Boleto"><i class="bi bi-upc-scan"></i> Boleto</span>
+                <span title="Cartão"><i class="bi bi-credit-card-fill"></i> Cartão</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 <strong>ByteBox</strong> — Todos os direitos reservados.</p>
+        <p>CNPJ: 00.000.000/0001-00 | Desenvolvido com ❤️ para gamers</p>
+    </div>
+
+</footer>
+
+<script>
+/* ===== DADOS DOS 30 PRODUTOS (cópia do index.html para não depender de import) ===== */
+const produtos = [
+    { id:1,  nome:"Placa de Vídeo RTX 5090 32GB GDDR7",       cat:"GPU",        preco:25899.99, precoAnt:30499.99, img:"https://images2.kabum.com.br/produtos/fotos/705712/placa-de-video-pny-geforce-rtx-5090-epic-x-argb-triple-fan-gpu-dlss4-vcg509032tfxxpb1_1738597418_g.jpg", badge:"top", desc:"Arquitetura Blackwell, DLSS 4, 8K gaming" },
+    { id:2,  nome:"Teclado Husky Blizzard 60% Branco",         cat:"Teclado",    preco:238.99,  precoAnt:289.99,  img:"https://images.kabum.com.br/produtos/fotos/163972/teclado-mecanico-gamer-husky-gaming-blizzard-rgb-switch-gateron-brown-abnt2-branco-hgmo023_1635794107_gg.jpg", badge:"top", desc:"Gateron Brown, RGB, layout 60%" },
+    { id:3,  nome:"Mouse Attack Shark X11 Pro Sem Fio",        cat:"Mouse",      preco:140.00,  precoAnt:169.99,  img:"https://images.kabum.com.br/produtos/fotos/sync_mirakl/883179/xlarge/Mouse-Gamer-Sem-Fio-Attack-Shark-X11-22000-Dpi-59g-Tri-mode-Com-Dock-Magn-tico-RGB-Branco_1770926713.png", badge:"top", desc:"22.000 DPI, 59g ultra-leve, dock magnético" },
+    { id:4,  nome:"Processador Intel Core i9-9900K",           cat:"CPU",        preco:2849.99, precoAnt:3299.99, img:"https://lojaibyte.vteximg.com.br/arquivos/ids/185251-1200-1200/processador-intel-core-i9-9900k-3-6ghz-octa-core-ate-5-0ghz-turbo-cache-16mb-lga-1151-box-39811-1-tn.jpg", badge:"top", desc:"8 núcleos, 16 threads, 5.0GHz turbo" },
+    { id:5,  nome:"Memória RAM Corsair Vengeance 32GB DDR5",   cat:"RAM",        preco:749.90,  precoAnt:899.99,  img:"https://http2.mlstatic.com/D_NQ_NP_799526-MLA103918934497_012026-O.webp", badge:"top", desc:"DDR5, dual channel, XMP 3.0, RGB" },
+    { id:6,  nome:"Headset HyperX Cloud Alpha Wireless",       cat:"Headset",    preco:699.90,  precoAnt:879.99,  img:"https://m.media-amazon.com/images/I/71pFeJFdJQL.jpg", badge:"top", desc:"300h de bateria, DTS Headphone:X" },
+    { id:7,  nome:"SSD Kingston NV2 1TB M.2 NVMe",            cat:"SSD",        preco:299.90,  precoAnt:389.99,  img:"https://images.tcdn.com.br/img/img_prod/1042771/ssd_1_tb_kingston_nv2_m_2_2280_pcie_nvme_leitura_3500_mb_s_e_gravacao_2100_mb_s_snv2s_1000g_11043_1_b4d6321bd80a96d095628b917b5be9a1.jpg", badge:"top", desc:"3500MB/s leitura, PCIe Gen 4x4" },
+    { id:8,  nome:"Monitor LG UltraGear 27\" QHD 180Hz IPS",  cat:"Monitor",    preco:1799.90, precoAnt:2199.99, img:"https://m.media-amazon.com/images/I/61GElLiaorL._AC_UF894,1000_QL80_.jpg", badge:"top", desc:"1ms, HDR10, G-Sync, IPS" },
+    { id:9,  nome:"Placa de Vídeo ASUS RX 6600 8GB GDDR6",    cat:"GPU",        preco:1199.90, precoAnt:1999.99, img:"https://img.terabyteshop.com.br/produto/g/placa-de-video-asrock-radeon-rx-6600-challenger-d-8gb-gddr6-fsr-ray-tracing-90-ga2rzz-00uanf_133352.jpg", badge:"desc", desc:"RDNA 2, FidelityFX, 1080p ultra" },
+    { id:10, nome:"Cooler CPU be quiet! Dark Rock 4",          cat:"Periférico", preco:357.40,  precoAnt:549.99,  img:"https://img.terabyteshop.com.br/produto/g/cooler-para-processador-be-quiet-dark-rock-slim-120mm-intelamd-black-bk024_203720.jpg", badge:"desc", desc:"200W TDP, Silent Wings PWM" },
+    { id:11, nome:"Gabinete Cooler Master MasterBox Q300L V2", cat:"Periférico", preco:305.90,  precoAnt:449.99,  img:"https://m.media-amazon.com/images/I/81HL5QY+vuL.jpg", badge:"desc", desc:"Micro-ATX, filtros magnéticos, modular" },
+    { id:12, nome:"Fonte Corsair RM750x 750W Gold Full Modular",cat:"Fonte",     preco:699.90,  precoAnt:999.99,  img:"https://images.kabum.com.br/produtos/fotos/156945/fonte-corsair-rm750x-750w-80-plus-gold-modular-preto-cp-9020199-ww_1628281649_gg.jpg", badge:"desc", desc:"80 Plus Gold, modular, Zero RPM" },
+    { id:13, nome:"Mousepad Logitech G Desk Mat Studio",       cat:"Mouse",      preco:215.90,  precoAnt:299.99,  img:"https://http2.mlstatic.com/D_NQ_NP_622513-MLA87510054905_072025-O.webp", badge:"desc", desc:"Resistente a respingos, base antiderrapante" },
+    { id:14, nome:"Placa-Mãe ASUS PRIME B550M-A Wi-Fi AM4",   cat:"Placa-Mãe",  preco:659.90,  precoAnt:879.99,  img:"https://m.media-amazon.com/images/I/51ZUnFrLVVL._AC_UF894,1000_QL80_.jpg", badge:"desc", desc:"Ryzen, Wi-Fi 6, M.2 PCIe 4.0, Aura Sync" },
+    { id:15, nome:"Webcam Logitech C920s Full HD 1080p",       cat:"Periférico", preco:506.90,  precoAnt:649.99,  img:"https://m.media-amazon.com/images/I/61-6uAf8soL._AC_UF894,1000_QL80_.jpg", badge:"desc", desc:"Full HD, foco automático, tampa privacidade" },
+    { id:16, nome:"Processador AMD Ryzen 5 5600X 4.6GHz AM4",  cat:"CPU",        preco:879.90,  precoAnt:1099.99, img:"https://m.media-amazon.com/images/I/51D1zTXIxjL.jpg", badge:"desc", desc:"6 núcleos, 12 threads, Zen 3, AM4" },
+    { id:17, nome:"Placa de Vídeo RX 9070 16GB RDNA 5",        cat:"GPU",        preco:7499.99, precoAnt:0,       img:"https://media.pichau.com.br/media/catalog/product/cache/2f958555330323e505eba7ce930bdf27/9/0/90-ga5nzz-00uanf.jpg", badge:"novo", desc:"RDNA 5, Ray Tracing acelerado, nova geração" },
+    { id:18, nome:"Mouse Attack Shark X11 Ultra 8k",           cat:"Mouse",      preco:583.90,  precoAnt:0,       img:"https://m.media-amazon.com/images/I/71B8viyRT6L._AC_UF1000,1000_QL80_.jpg", badge:"novo", desc:"8000Hz polling rate, fibra de carbono" },
+    { id:19, nome:"Headset Logitech G Astro A50 LIGHTSPEED",   cat:"Headset",    preco:2100.90, precoAnt:0,       img:"https://m.media-amazon.com/images/I/71gxK+AiosL.jpg", badge:"novo", desc:"24 bits, dock magnético, mix jogo/voz" },
+    { id:20, nome:"Monitor Odyssey 3D Samsung",                cat:"Monitor",    preco:10899.90,precoAnt:0,       img:"https://imgs.pontofrio.com.br/1572357619/1xg.jpg?imwidth=500", badge:"novo", desc:"3D sem óculos, rastreamento ocular" },
+    { id:21, nome:"Cadeira Gamer Hawk Ergonômica",             cat:"Periférico", preco:1100.90, precoAnt:0,       img:"https://images.tcdn.com.br/img/img_prod/228568/cadeira_gamer_hawk_com_almofada_lombar_e_apoio_para_perna_12550_1_ca6de79fe392e1ce80b85e6c01b3fe17_20250210112008.jpg", badge:"novo", desc:"Ajuste lombar, veludo, descanso retrátil" },
+    { id:22, nome:"AMD Ryzen Threadripper PRO 9995WX",         cat:"CPU",        preco:107398.99,precoAnt:0,      img:"https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/3331750-ryzen-threadripper-pro-9000.jpg", badge:"novo", desc:"96 núcleos, 192 threads, 128 PCIe 5.0" },
+    { id:23, nome:"Suporte Braço Articulado com Pistão",       cat:"Periférico", preco:239.90,  precoAnt:0,       img:"https://images.tcdn.com.br/img/img_prod/679992/hi2_hi_sp001_suporte_braco_articulado_pistao_fixa_mesa_para_monitore_de_13_ate_32_preto_microscopio__2236_1_8e38d4023f88aa4ba443604b3b4bf359.jpg", badge:"novo", desc:"Monitores até 32\", ergonomia avançada" },
+    { id:24, nome:"Teclado Mecânico Redragon Kumara K552",     cat:"Teclado",    preco:189.90,  precoAnt:249.90,  img:"https://m.media-amazon.com/images/I/61CtkmCq0HL._AC_UF894,1000_QL80_.jpg", badge:"desc", desc:"Switch Outemu Red, RGB, ABNT2, compacto" },
+    { id:25, nome:"Memória RAM G.Skill Trident Z5 64GB DDR5",  cat:"RAM",        preco:5399.90, precoAnt:7899.99, img:"https://m.media-amazon.com/images/I/61bc6zvEIIL._AC_UF1000,1000_QL80_.jpg", badge:"desc", desc:"DDR5 6000MHz, 64GB kit, RGB, CL36" },
+    { id:26, nome:"SSD Samsung 990 Pro 2TB NVMe PCIe 5.0",    cat:"SSD",        preco:2849.90, precoAnt:4499.99, img:"https://media.pichau.com.br/media/catalog/product/cache/2f958555330323e505eba7ce930bdf27/m/z/mz-v9p2t0.jpg", badge:"desc", desc:"7450MB/s leitura, PCIe 4.0 x4, 2TB" },
+    { id:27, nome:"Monitor AOC Q27G3XMN QD-OLED 180Hz",       cat:"Monitor",    preco:3299.90, precoAnt:3899.99, img:"https://www.notebookcheck.info/fileadmin/_processed_/6/a/csm_aoc222333newmonitor2Untitled_9e714f04e3.jpg", badge:"desc", desc:"QD-OLED, 0.03ms, 180Hz, HDR, 1440p" },
+    { id:28, nome:"Headset Corsair HS80 RGB USB",              cat:"Headset",    preco:449.90,  precoAnt:599.99,  img:"https://m.media-amazon.com/images/I/51YOM6ll2fL.jpg", badge:"desc", desc:"Dolby 7.1, USB, drivers de 50mm, RGB" },
+    { id:29, nome:"Processador AMD Ryzen 9 7950X 4.5GHz AM5",  cat:"CPU",        preco:3599.90, precoAnt:4299.99, img:"https://salescdn.net/0rytLDj_UJkGVQl_8epFTIAg-Nk=/adaptive-fit-in/500x0/prod/store/13040/medias/products/processador-amd-ryzen-9-7950x-am5-47ghz-56ghz-max-turbo-cach-8400f3d1-277b-4d59-a19a-23e29da36b8a.webp", badge:"desc", desc:"16 núcleos, Zen 4, AM5, 170W TDP" },
+    { id:30, nome:"Mouse Razer DeathAdder V3 HyperSpeed",      cat:"Mouse",      preco:549.90,  precoAnt:768.99,  img:"https://http2.mlstatic.com/D_NQ_NP_900997-MLU73214203427_122023-O.webp", badge:"desc", desc:"26K DPI, sem fio, 63g, ergonômico" },
+];
+
+/* ===== FAVORITOS ===== */
+function getFavoritos() {
+    return JSON.parse(localStorage.getItem('bytebox_favoritos') || '[]');
+}
+function salvarFavoritos(lista) {
+    localStorage.setItem('bytebox_favoritos', JSON.stringify(lista));
+}
+function atualizarFavCount() {
+    const n = getFavoritos().length;
+    document.getElementById('favCount').textContent = n;
+    document.getElementById('headerCount').textContent = n;
+}
+
+function removerFavorito(id) {
+    let favs = getFavoritos().filter(f => f !== id);
+    salvarFavoritos(favs);
+    renderFavoritos();
+    mostrarToast('Removido dos favoritos');
+}
+
+function limparTodos() {
+    if (!confirm('Remover todos os favoritos?')) return;
+    salvarFavoritos([]);
+    renderFavoritos();
+    mostrarToast('Favoritos limpos!');
+}
+
+function adicionarCarrinho(id, btn) {
+    const carrinho = JSON.parse(localStorage.getItem('bytebox_cart') || '[]');
+    const prod = produtos.find(p => p.id === id);
+    if (!prod) return;
+    carrinho.push(prod);
+    localStorage.setItem('bytebox_cart', JSON.stringify(carrinho));
+    document.getElementById('cartCount').textContent = carrinho.length;
+    mostrarToast('✅ Adicionado ao carrinho!');
+
+    if (btn) {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✅ Adicionado!';
+        btn.style.background = 'linear-gradient(90deg,#16a34a,#15803d)';
+        setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1500);
+    }
+}
+
+function renderFavoritos() {
+    const grid   = document.getElementById('favGrid');
+    const info   = document.getElementById('infoText');
+    const btnLim = document.getElementById('btnLimpar');
+    const favIds = getFavoritos();
+
+    atualizarFavCount();
+
+    if (!favIds.length) {
+        btnLim.style.display = 'none';
+        info.textContent = 'Nenhum produto favoritado ainda';
+        grid.innerHTML = `
+            <div class="fav-empty">
+                <div class="empty-icon">🤍</div>
+                <h3>Sua lista está vazia</h3>
+                <p>Explore nossa loja e clique no ♡ para salvar seus produtos favoritos aqui.</p>
+                <button class="btn-voltar" onclick="window.location.href='index.html'">← Ver produtos</button>
+            </div>`;
+        return;
+    }
+
+    btnLim.style.display = '';
+    info.textContent = `${favIds.length} produto${favIds.length !== 1 ? 's' : ''} favoritado${favIds.length !== 1 ? 's' : ''}`;
+
+    const lista = favIds.map(id => produtos.find(p => p.id === id)).filter(Boolean);
+
+    grid.innerHTML = lista.map(p => {
+        const desconto = p.precoAnt > 0 ? Math.round((1 - p.preco / p.precoAnt) * 100) : 0;
+        const badgeClass = p.badge === 'novo' ? 'badge novo' : p.badge === 'top' ? 'badge top' : 'badge';
+        const badgeLabel = p.badge === 'desc' ? `-${desconto}% OFF` : p.badge === 'novo' ? 'NOVO' : 'TOP';
+        const parcela = (p.preco / 12).toFixed(2).replace('.', ',');
+        return `
+        <div class="card" data-id="${p.id}" id="fav-card-${p.id}">
+            <span class="${badgeClass}">${badgeLabel}</span>
+            <button class="fav-heart" onclick="removerFavorito(${p.id})" title="Remover dos favoritos">♥</button>
+            <img src="${p.img}" alt="${p.nome}" onerror="this.src='https://placehold.jp/1e293b/38bdf8/200x130.png?text=Sem%20Imagem'">
+            <h3>${p.nome}</h3>
+            <div class="card-cat">${p.cat}</div>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-preco">
+                ${p.precoAnt > 0 ? `<div class="preco-antigo">R$ ${p.precoAnt.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>` : ''}
+                <div class="preco-atual">R$ ${p.preco.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+                <div class="preco-parcela">12x de R$ ${parcela}</div>
+            </div>
+            <button class="card-btn" onclick="adicionarCarrinho(${p.id}, this)">Comprar</button>
+        </div>`;
+    }).join('');
+}
+
+/* ===== TOAST ===== */
+let toastTimer;
+function mostrarToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ===== MENU LATERAL ===== */
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('active');
+    document.getElementById('overlay').classList.toggle('active');
+}
+
+/* ===== AUTH ===== */
+function gerenciarAreaAuth() {
+    const authArea = document.getElementById('auth-area');
+    const sessao = JSON.parse(localStorage.getItem('bytebox_sessao') || 'null');
+    if (sessao && sessao.logado && sessao.nome) {
+        authArea.innerHTML = `
+            <div class="user-info">
+                <span class="user-name">Olá, <strong>${sessao.nome.split(' ')[0]}</strong></span>
+                <button class="logout-btn" onclick="logout()">Sair</button>
+            </div>`;
+    } else {
+        authArea.innerHTML = `<a href="login.html" class="login-btn">Entrar / Cadastro</a>`;
+    }
+}
+function logout() {
+    localStorage.removeItem('bytebox_sessao');
+    window.location.href = 'index.html';
+}
+
+/* ===== INIT ===== */
+const cartArr = JSON.parse(localStorage.getItem('bytebox_cart') || '[]');
+document.getElementById('cartCount').textContent = cartArr.length;
+
+gerenciarAreaAuth();
+renderFavoritos();
+</script>
+</body>
+</html>

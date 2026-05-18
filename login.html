@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — ByteBox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/xicon" href="https://t3.ftcdn.net/jpg/03/55/77/92/360_F_355779218_kDL5VsGSiKwb63EHzAECtjrQbEKXt8CT.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="page">
+
+    <div class="logo" onclick="window.location.href='index.html'">ByteBox</div>
+    <p class="logo-sub">Sua loja de tecnologia de alta performance</p>
+
+    <div class="card">
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Entrar</button>
+            <button class="tab-btn" id="tabCadastro" onclick="switchTab('cadastro')">Criar conta</button>
+        </div>
+
+        <!-- ===== PAINEL LOGIN ===== -->
+        <div class="form-panel active" id="panelLogin">
+            <h2 class="form-title">Bem-vindo de volta</h2>
+            <p class="form-desc">Entre com sua conta para continuar</p>
+
+            <div class="feedback" id="feedbackLogin"></div>
+
+            <div class="field">
+                <label for="loginEmail">E-mail</label>
+                <div class="input-wrap">
+                    <i class="bi bi-envelope-fill"></i>
+                    <input type="email" id="loginEmail" placeholder="seu@email.com" autocomplete="email">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="loginSenha">Senha</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock-fill"></i>
+                    <input type="password" id="loginSenha" placeholder="Sua senha" autocomplete="current-password">
+                    <button class="toggle-pw" type="button" onclick="toggleSenha('loginSenha', this)">
+                        <i class="bi bi-eye-fill"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="btnLogin" onclick="fazerLogin()">
+                <i class="bi bi-box-arrow-in-right"></i> Entrar
+            </button>
+
+            <div class="divider">ou</div>
+            <div class="switch-link">
+                Não tem conta? <button onclick="switchTab('cadastro')">Criar conta grátis</button>
+            </div>
+        </div>
+
+        <!-- ===== PAINEL CADASTRO ===== -->
+        <div class="form-panel" id="panelCadastro">
+            <h2 class="form-title">Criar sua conta</h2>
+            <p class="form-desc">Preencha os dados abaixo para se cadastrar</p>
+
+            <div class="feedback" id="feedbackCadastro"></div>
+
+            <div class="field">
+                <label for="cadNome">Nome completo</label>
+                <div class="input-wrap">
+                    <i class="bi bi-person-fill"></i>
+                    <input type="text" id="cadNome" placeholder="Seu nome completo" autocomplete="name">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="cadEmail">E-mail</label>
+                <div class="input-wrap">
+                    <i class="bi bi-envelope-fill"></i>
+                    <input type="email" id="cadEmail" placeholder="seu@email.com" autocomplete="email">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="cadSenha">Senha</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock-fill"></i>
+                    <input type="password" id="cadSenha" placeholder="Crie uma senha forte" autocomplete="new-password" oninput="verificarForca(this.value)">
+                    <button class="toggle-pw" type="button" onclick="toggleSenha('cadSenha', this)">
+                        <i class="bi bi-eye-fill"></i>
+                    </button>
+                </div>
+                <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                <div class="strength-label" id="strengthLabel">Digite uma senha</div>
+            </div>
+
+            <div class="field">
+                <label for="cadConfirma">Confirmar senha</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock-fill"></i>
+                    <input type="password" id="cadConfirma" placeholder="Repita a senha" autocomplete="new-password">
+                    <button class="toggle-pw" type="button" onclick="toggleSenha('cadConfirma', this)">
+                        <i class="bi bi-eye-fill"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="btnCadastro" onclick="fazerCadastro()">
+                <i class="bi bi-person-plus-fill"></i> Criar conta
+            </button>
+
+            <div class="divider">ou</div>
+            <div class="switch-link">
+                Já tem conta? <button onclick="switchTab('login')">Entrar agora</button>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="page-footer">© 2026 ByteBox — Seus dados ficam apenas no seu dispositivo.</p>
+</div>
+
+<script>
+    /* ================================================================
+       UTILITÁRIOS
+    ================================================================ */
+    const $ = id => document.getElementById(id);
+
+    function mostrarFeedback(id, tipo, msg) {
+        const el = $(id);
+        el.className = `feedback ${tipo} show`;
+        el.innerHTML = `<i class="bi bi-${tipo === 'error' ? 'exclamation-circle-fill' : 'check-circle-fill'}"></i> ${msg}`;
+    }
+    function limparFeedback(id) {
+        const el = $(id);
+        el.className = 'feedback';
+        el.innerHTML = '';
+    }
+
+    /* ================================================================
+       TABS
+    ================================================================ */
+    function switchTab(tab) {
+        const isLogin = tab === 'login';
+        $('tabLogin').classList.toggle('active', isLogin);
+        $('tabCadastro').classList.toggle('active', !isLogin);
+        $('panelLogin').classList.toggle('active', isLogin);
+        $('panelCadastro').classList.toggle('active', !isLogin);
+        limparFeedback('feedbackLogin');
+        limparFeedback('feedbackCadastro');
+    }
+
+    /* ================================================================
+       MOSTRAR / OCULTAR SENHA
+    ================================================================ */
+    function toggleSenha(inputId, btn) {
+        const input = $(inputId);
+        const icon  = btn.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'password'; // mantem e troca abaixo
+            input.type = 'text';
+            icon.className = 'bi bi-eye-slash-fill';
+        } else {
+            input.type = 'password';
+            icon.className = 'bi bi-eye-fill';
+        }
+    }
+
+    /* ================================================================
+       FORÇA DA SENHA
+    ================================================================ */
+    function verificarForca(senha) {
+        const fill  = $('strengthFill');
+        const label = $('strengthLabel');
+        let score   = 0;
+        if (senha.length >= 6)  score++;
+        if (senha.length >= 10) score++;
+        if (/[A-Z]/.test(senha)) score++;
+        if (/[0-9]/.test(senha)) score++;
+        if (/[^A-Za-z0-9]/.test(senha)) score++;
+
+        const niveis = [
+            { pct: '0%',   cor: 'transparent', txt: 'Digite uma senha' },
+            { pct: '25%',  cor: '#ff4d6d',      txt: 'Fraca' },
+            { pct: '50%',  cor: '#ffb347',      txt: 'Razoável' },
+            { pct: '75%',  cor: '#00c8ff',      txt: 'Boa' },
+            { pct: '100%', cor: '#00e5a0',      txt: 'Forte 💪' },
+        ];
+        const n = senha.length === 0 ? 0 : Math.max(1, Math.min(4, score));
+        fill.style.width      = niveis[n].pct;
+        fill.style.background = niveis[n].cor;
+        label.textContent     = niveis[n].txt;
+    }
+
+    /* ================================================================
+       STORAGE DE USUÁRIOS
+    ================================================================ */
+    function getUsuarios() {
+        return JSON.parse(localStorage.getItem('bytebox_users') || '[]');
+    }
+    function salvarUsuarios(lista) {
+        localStorage.setItem('bytebox_users', JSON.stringify(lista));
+    }
+    // Sessão atual
+    function salvarSessao(user) {
+        localStorage.setItem('bytebox_sessao', JSON.stringify({
+            nome:  user.nome,
+            email: user.email,
+            logado: true
+        }));
+    }
+
+    /* ================================================================
+       CADASTRO
+    ================================================================ */
+    function fazerCadastro() {
+        limparFeedback('feedbackCadastro');
+
+        const nome     = $('cadNome').value.trim();
+        const email    = $('cadEmail').value.trim().toLowerCase();
+        const senha    = $('cadSenha').value;
+        const confirma = $('cadConfirma').value;
+
+        // Validações
+        if (nome.length < 3)
+            return mostrarFeedback('feedbackCadastro', 'error', 'Nome deve ter pelo menos 3 caracteres.');
+        if (!email.includes('@') || !email.includes('.'))
+            return mostrarFeedback('feedbackCadastro', 'error', 'Digite um e-mail válido.');
+        if (senha.length < 6)
+            return mostrarFeedback('feedbackCadastro', 'error', 'A senha deve ter pelo menos 6 caracteres.');
+        if (senha !== confirma)
+            return mostrarFeedback('feedbackCadastro', 'error', 'As senhas não coincidem.');
+
+        const usuarios = getUsuarios();
+        if (usuarios.find(u => u.email === email))
+            return mostrarFeedback('feedbackCadastro', 'error', 'Este e-mail já está cadastrado.');
+
+        // Salva o novo usuário
+        usuarios.push({ nome, email, senha });
+        salvarUsuarios(usuarios);
+
+        // Loga automaticamente e redireciona
+        mostrarFeedback('feedbackCadastro', 'success', `Conta criada! Redirecionando...`);
+        salvarSessao({ nome, email });
+
+        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+    }
+
+    /* ================================================================
+       LOGIN
+    ================================================================ */
+    function fazerLogin() {
+        limparFeedback('feedbackLogin');
+
+        const email = $('loginEmail').value.trim().toLowerCase();
+        const senha = $('loginSenha').value;
+
+        if (!email || !senha)
+            return mostrarFeedback('feedbackLogin', 'error', 'Preencha e-mail e senha.');
+
+        const usuarios = getUsuarios();
+        const user     = usuarios.find(u => u.email === email && u.senha === senha);
+
+        if (!user)
+            return mostrarFeedback('feedbackLogin', 'error', 'E-mail ou senha incorretos.');
+
+        mostrarFeedback('feedbackLogin', 'success', `Olá, ${user.nome}! Entrando...`);
+        salvarSessao(user);
+
+        setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+    }
+
+    /* ================================================================
+       ENTER para submeter
+    ================================================================ */
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        if ($('panelLogin').classList.contains('active'))    fazerLogin();
+        else                                                  fazerCadastro();
+    });
+
+    /* ================================================================
+       Se já está logado, vai direto pro index
+    ================================================================ */
+    (function verificarSessao() {
+        const sessao = JSON.parse(localStorage.getItem('bytebox_sessao') || 'null');
+        if (sessao && sessao.logado) window.location.href = 'index.html';
+    })();
+</script>
+</body>
+</html>

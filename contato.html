@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco - ByteBox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/xicon" href="https://t3.ftcdn.net/jpg/03/55/77/92/360_F_355779218_kDL5VsGSiKwb63EHzAECtjrQbEKXt8CT.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contato.css">
+</head>
+<body>
+
+<!-- Toast de sucesso -->
+<div id="toastSucesso">
+    <i class="bi bi-check-circle-fill"></i>
+    <span id="toastMsg">Mensagem enviada com sucesso!</span>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav id="menu">
+    <button class="fechar" onclick="toggleMenu()">✕</button>
+    <a href="index.html">🏠 Home</a>
+    <a href="favoritos.html">♥ Meus Favoritos</a>
+    <a href="sobre-nos.html">❓ Sobre nós</a>
+    <a href="politica.html">🛡️ Política de Privacidade</a>
+    <a href="termo.html">📜 Termos de Uso</a>
+    <a href="contato.html">📞 Fale conosco</a>
+</nav>
+
+<header>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <h1 onclick="window.location.href='index.html'" style="cursor:pointer">ByteBox</h1>
+    <div class="cart-btn" onclick="window.location.href='carrinho.html'" style="cursor:pointer;">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+</header>
+
+<main class="content-contact">
+
+    <section class="contact-hero">
+        <h1>Fale Conosco</h1>
+        <p>Estamos aqui para ajudar. Envie sua mensagem ou fale direto pelo WhatsApp.</p>
+    </section>
+
+    <section class="contact-grid">
+
+        <div class="contact-form-wrapper">
+            <h2><i class="bi bi-envelope-fill"></i> Envie uma Mensagem</h2>
+
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome completo *</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person-fill input-icon"></i>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-envelope-fill input-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="assunto">Assunto</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-chat-dots-fill input-icon"></i>
+                        <select id="assunto" name="assunto">
+                            <option value="">Selecione um assunto...</option>
+                            <option value="suporte">Suporte técnico</option>
+                            <option value="pedido">Dúvidas sobre pedido</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem *</label>
+                    <div class="input-wrapper textarea-wrapper">
+                        <i class="bi bi-pencil-fill input-icon icon-top"></i>
+                        <textarea id="mensagem" name="mensagem" placeholder="Descreva sua dúvida..." rows="5" required></textarea>
+                    </div>
+                    <small style="color:#94a3b8;font-size:0.8rem;margin-top:4px;display:block">
+                        <span id="charCount">0</span> caracteres
+                    </small>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="aceitaPrivacidade" required>
+                        <span class="checkmark"></span>
+                        Concordo com a <a href="politica.html" target="_blank">Política de Privacidade</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnEnviar">
+                    <span class="btn-text"><i class="bi bi-send-fill"></i> Enviar Mensagem</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="contact-info-wrapper">
+            <div class="info-card">
+                <h2><i class="bi bi-shop"></i> Informações da Loja</h2>
+                <div class="info-item">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <div><strong>Endereço</strong><p>Av. Odila Azalim, 575 - Vila Nova Jundiainopolis, Jundiaí</p></div>
+                </div>
+                <div class="info-item">
+                    <i class="bi bi-telephone-fill"></i>
+                    <div><strong>Telefone</strong><p>(11) 99999-9999</p></div>
+                </div>
+            </div>
+
+            <div class="whatsapp-card">
+                <h2><i class="bi bi-whatsapp"></i> WhatsApp</h2>
+                <div class="qr-wrapper"><div id=""></div></div>
+                <a href="https://wa.me/5511999999999" target="_blank" class="btn-whatsapp">Falar no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3 class="footer-logo">ByteBox</h3>
+            <p class="footer-desc">Tecnologia de alta performance para o seu setup. Hardware selecionado, preço justo e atendimento especializado.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" aria-label="Twitter/X" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" aria-label="Facebook" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" aria-label="YouTube" title="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://wa.me/5511999999999" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Links Úteis</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre-nos.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Fale Conosco</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="politica.html">Política de Privacidade</a></li>
+                <li><a href="termo.html">Termo de Uso</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Atendimento</h4>
+            <p><i class="bi bi-geo-alt-fill"></i> Av. Odila Azalim, 575 - Vila Nova Jundiainopolis, Jundiaí</p>
+            <p><i class="bi bi-clock-fill"></i> Seg–Sex: 09h–18h</p>
+            <p><i class="bi bi-clock-fill"></i> Sáb: 09h–13h</p>
+            <p><i class="bi bi-envelope-fill"></i> contato@bytebox.com.br</p>
+            <p><i class="bi bi-telephone-fill"></i> (11) 99999-9999</p>
+            <h4 style="margin-top:20px;">Pagamento</h4>
+            <div class="payment-icons">
+                <span title="Pix"><i class="bi bi-qr-code"></i> Pix</span>
+                <span title="Boleto"><i class="bi bi-upc-scan"></i> Boleto</span>
+                <span title="Cartão"><i class="bi bi-credit-card-fill"></i> Cartão</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 <strong>ByteBox</strong> — Todos os direitos reservados.</p>
+        <p>CNPJ: 00.000.000/0001-00 | Desenvolvido com ❤️ para gamers</p>
+    </div>
+</footer>
+
+<script>
+    /* ======================================================
+       MENU LATERAL
+    ====================================================== */
+    function toggleMenu() {
+        document.getElementById("menu").classList.toggle("active");
+        document.getElementById("overlay").classList.toggle("active");
+    }
+
+    /* ======================================================
+       TOAST DE SUCESSO
+    ====================================================== */
+    function mostrarToast(mensagem) {
+        const toast = document.getElementById("toastSucesso");
+        const msg   = document.getElementById("toastMsg");
+        msg.textContent = mensagem;
+
+        // Garante que está oculto antes de animar
+        toast.style.display = "block";
+        // Força reflow para a transição funcionar
+        void toast.offsetWidth;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+            setTimeout(() => { toast.style.display = "none"; }, 400);
+        }, 4000);
+    }
+
+    /* ======================================================
+       TUDO APÓS O DOM ESTAR PRONTO
+    ====================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+
+        /* -- Carrinho -- */
+        const cart = JSON.parse(localStorage.getItem('bytebox_cart') || '[]');
+        const cartCountEl = document.getElementById('cartCount');
+        if (cartCountEl) cartCountEl.textContent = cart.length;
+
+        /* -- QR Code (qrcodejs: cria img dentro da div automaticamente) -- */
+        const qrDiv = document.getElementById("qrCodeCanvas");
+        if (qrDiv && typeof QRCode !== 'undefined') {
+            try {
+                new QRCode(qrDiv, {
+                    text:         "https://wa.me/5511919467217",
+                    width:        150,
+                    height:       150,
+                    colorDark:    "#00c8ff",
+                    colorLight:   "#0f172a",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                console.error("Erro ao gerar QR Code:", e);
+                qrDiv.innerHTML = '<a href="https://wa.me/5511919467217" style="color:#00c8ff">Clique aqui para o WhatsApp</a>';
+            }
+        }
+
+        /* -- Contador de caracteres -- */
+        const mensagemField = document.getElementById("mensagem");
+        const charCount     = document.getElementById("charCount");
+        if (mensagemField && charCount) {
+            mensagemField.addEventListener("input", function () {
+                charCount.textContent = this.value.length;
+            });
+        }
+
+        /* -- Envio do formulário -- */
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const nome             = document.getElementById("nome").value.trim();
+            const email            = document.getElementById("email").value.trim();
+            const mensagem         = document.getElementById("mensagem").value.trim();
+            const aceitaPrivacidade = document.getElementById("aceitaPrivacidade").checked;
+
+            if (nome.length >= 3 && email.includes("@") && mensagem.length >= 10 && aceitaPrivacidade) {
+                // Mostra o toast com o nome do usuário
+                mostrarToast("✓ Obrigado, " + nome + "! Sua mensagem foi enviada. Falaremos em breve.");
+
+                // Reseta o formulário
+                this.reset();
+                if (charCount) charCount.textContent = "0";
+
+            } else {
+                mostrarToast("⚠️ Preencha todos os campos corretamente e aceite a política.");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
